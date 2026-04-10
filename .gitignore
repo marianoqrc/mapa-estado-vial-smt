@@ -1,0 +1,11 @@
+# Ignorar entornos virtuales
+venv/
+env/
+
+# Ignorar caché de Python
+__pycache__/
+*.pyc
+
+# Opcional: Si tus archivos .geojson pesan más de 100MB (el límite de GitHub), 
+# descomentá la línea de abajo. Si pesan menos, dejalos para que el portfolio funcione en la nube.
+# *.geojson
