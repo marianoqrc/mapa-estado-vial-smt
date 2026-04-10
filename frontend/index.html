@@ -40,18 +40,21 @@
             })
             .then(data => {
                 L.geoJSON(data, {
-                    // Esta función decide el color basado en la propiedad que creamos en Python
                     style: function (feature) {
                         var estado = feature.properties.estado_corte;
-                        if (estado === "Corte Total") {
-                            return { color: "#ff0000", weight: 5, opacity: 0.9 }; // Rojo y grueso
-                        } else if (estado === "Corte Parcial") {
-                            return { color: "#ffcc00", weight: 5, opacity: 0.9 }; // Amarillo y grueso
+                        // Usamos .includes() por si el estado trae el horario entre paréntesis
+                        if (estado.includes("Corte Total")) {
+                            return { color: "#ff0000", weight: 6, opacity: 0.9 }; 
+                        } else if (estado.includes("Corte Parcial")) {
+                            return { color: "#ffcc00", weight: 6, opacity: 0.9 }; 
+                        } else if (estado.includes("Corte Preventivo")) {
+                            return { color: "#00ff00", weight: 6, opacity: 0.8, dashArray: "5, 10" }; // Verde y punteado!
                         }
                     },
-                    // Le agregamos un popup para que al hacer clic te diga qué pasa
+                    // Al pasar el mouse (hover) o hacer clic, sale el popup con la info y el horario
                     onEachFeature: function (feature, layer) {
                         layer.bindPopup("<b>" + feature.properties.name + "</b><br>" + feature.properties.estado_corte);
+                        layer.bindTooltip("<b>" + feature.properties.name + "</b><br>" + feature.properties.estado_corte, {sticky: true});
                     }
                 }).addTo(map);
             })
